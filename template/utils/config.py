@@ -17,6 +17,12 @@
 # DEALINGS IN THE SOFTWARE.
 
 import os
+
+# SDK 10.x disabled CLI-arg parsing in bt.Config by default
+# (BT_NO_PARSE_CLI_ARGS defaults to "true"). This neuron builds its config from
+# argparse, so we re-enable parsing unless the operator has set it explicitly.
+os.environ.setdefault("BT_NO_PARSE_CLI_ARGS", "false")
+
 import subprocess
 import argparse
 import bittensor as bt
@@ -252,9 +258,9 @@ def config(cls):
     Returns the configuration object specific to this miner or validator after adding relevant arguments.
     """
     parser = argparse.ArgumentParser()
-    bt.wallet.add_args(parser)
-    bt.subtensor.add_args(parser)
+    bt.Wallet.add_args(parser)
+    bt.Subtensor.add_args(parser)
     bt.logging.add_args(parser)
-    bt.axon.add_args(parser)
+    bt.Axon.add_args(parser)
     cls.add_args(parser)
-    return bt.config(parser)
+    return bt.Config(parser)

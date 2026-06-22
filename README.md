@@ -6,6 +6,13 @@
 
 ---
 
+> **⚡ SDK 10.x port.** This is a fork of the official template, patched to run on
+> **Bittensor SDK 10.x** (the upstream targets 9.x and crashes on 10.x). Verified on
+> live testnet 2026-06-22. See **[PORTING.md](./PORTING.md)** for exactly what changed.
+> Install: `pip install -e .` then run `neurons/miner.py` (see GP-0 Unit 5).
+
+---
+
 ## The Incentivized Internet <!-- omit in toc -->
 
 [Discord](https://discord.gg/bittensor) • [Network](https://taostats.io/) • [Research](https://bittensor.com/whitepaper)
